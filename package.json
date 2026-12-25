@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:pages": "tsc -b && vite build --base=/jemsOpticals-react/ && node scripts/pages.mjs"
   },
   "dependencies": {
     "@fontsource-variable/hepta-slab": "^5.3.1",

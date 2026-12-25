@@ -4,6 +4,7 @@ import { foot, Glasses, type StyleId } from './glasses'
 import { backdropFragment, backdropVertex, lensFragment, lensVertex } from './shaders'
 import { LENGTH } from './moments'
 import type { LensId } from '../data/lenses'
+import { asset } from '../lib/asset'
 
 
 const PHOTOS = ['front', 'inside', 'slit-lamp', 'reading']
@@ -216,7 +217,7 @@ export class GlassesStage {
     const top = half()
     top.rotation.x = Math.PI / 2
     top.position.set(0, H, D / 2)
-    const logo = new THREE.TextureLoader().load('/images/eye.webp', () => (this.dirty = true))
+    const logo = new THREE.TextureLoader().load(asset('images/eye.webp'), () => (this.dirty = true))
     logo.colorSpace = THREE.SRGBColorSpace
     this.trash.push(logo)
     const eye = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.49), new THREE.MeshBasicMaterial({ map: logo, transparent: true, toneMapped: false }))
@@ -231,7 +232,7 @@ export class GlassesStage {
   private load(onReady: () => void) {
     const loader = new THREE.TextureLoader()
     const get = (i: number) =>
-      loader.loadAsync(`/images/shop/${PHOTOS[i]}.webp`).then(t => {
+      loader.loadAsync(asset(`images/shop/${PHOTOS[i]}.webp`)).then(t => {
         t.generateMipmaps = true
         t.minFilter = THREE.LinearMipmapLinearFilter
         t.anisotropy = 4

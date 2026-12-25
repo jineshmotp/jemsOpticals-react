@@ -6,6 +6,7 @@ import { usePage } from '../lib/usePage'
 import { LensTry } from '../components/LensTry'
 import { ContactEyes } from '../components/ContactEyes'
 import { WhatsApp } from '../components/Icons'
+import { asset } from '../lib/asset'
 
 const line: Record<LensId, string> = {
   'anti-reflective': 'A coating that cuts glare from headlights and screens. The ordinary lens shows the reflections it removes.',
@@ -54,7 +55,7 @@ export function Lenses() {
       </section>
 
       <section className="lp-care">
-        <img src="/images/care/kit.webp" width="370" height="310" loading="lazy" alt="A Jems Optical lens cloth, a bottle of lens cleaner and the shop's card" />
+        <img src={asset('images/care/kit.webp')} width="370" height="310" loading="lazy" alt="A Jems Optical lens cloth, a bottle of lens cleaner and the shop's card" />
         <div>
           <h2>Keep them clear</h2>
           <dl>{care.map(c => <div key={c.name}><dt>{c.name}</dt><dd>{c.line}</dd></div>)}</dl>

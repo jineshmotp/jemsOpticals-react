@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { shop } from '../data/shop'
+import { asset } from '../lib/asset'
 
 export function Footer() {
   return (
     <footer className="foot">
       <div className="foot-in">
-        <span className="foot-logo"><img src="/images/logo.webp" width="640" height="225" alt="Jems Optical, eye care and contact lens clinic" loading="lazy" /></span>
+        <span className="foot-logo"><img src={asset('images/logo.webp')} width="640" height="225" alt="Jems Optical, eye care and contact lens clinic" loading="lazy" /></span>
         <address>
           {shop.address.building}<br />{shop.address.road}, {shop.address.landmark}<br />{shop.address.town}
         </address>

@@ -8,13 +8,14 @@ import { FocusTitle } from '../components/FocusTitle'
 import { Hours } from '../components/Hours'
 import { Prescription } from '../components/Prescription'
 import { Phone } from '../components/Icons'
+import { asset } from '../lib/asset'
 
 export function EyeTests() {
   usePage('Eye tests', `Eye tests with ${shop.optometrist.name}, ${shop.optometrist.degree}, at Jems Optical in Mankara. Hours, what happens and how to read your prescription.`)
   return (
     <div className="pg">
       <section className="et-top" data-tone="blue">
-        <img src="/images/shop/slit-lamp.webp" alt="An eye examination at the slit lamp" fetchPriority="high" />
+        <img src={asset('images/shop/slit-lamp.webp')} alt="An eye examination at the slit lamp" fetchPriority="high" />
         <div className="et-text">
           <FocusTitle as="h1" active text="Eye tests" />
           <p className="lead">With {shop.optometrist.name}, {shop.optometrist.degree}, in the testing room at the shop.</p>
@@ -43,7 +44,7 @@ export function EyeTests() {
         <h2>From test to glasses</h2>
         <ol>
           <li>
-            <FocusPhoto src="/images/shop/reading.webp" alt="The screen of the machine that measures the eye" position="28% 50%" />
+            <FocusPhoto src={asset('images/shop/reading.webp')} alt="The screen of the machine that measures the eye" position="28% 50%" />
             <h3>We examine your eyes</h3>
             <p>Tests to assess how well you see. Bring the glasses and any prescription you have now.</p>
           </li>
@@ -53,7 +54,7 @@ export function EyeTests() {
             <p>A prescription for glasses or for contact lenses, with the exact values for each eye.</p>
           </li>
           <li>
-            <FocusPhoto src="/images/shop/inside.webp" alt="Walls of frames inside the shop" position="78% 50%" />
+            <FocusPhoto src={asset('images/shop/inside.webp')} alt="Walls of frames inside the shop" position="78% 50%" />
             <h3>We cut and fit the lenses</h3>
             <p>Choose a <Link viewTransition to="/frames">frame</Link> and a <Link viewTransition to="/lenses">lens type</Link>. We cut the lenses and fit them in it.</p>
           </li>

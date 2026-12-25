@@ -1,3 +1,4 @@
+import { asset } from '../lib/asset'
 /** Frame styles shown on the shop's old website. Photos are examples of a style, not a stock list. */
 export type Shape = 'round' | 'rectangle' | 'square' | 'cat-eye' | 'oval' | 'half-rim' | 'aviator'
 export type Wearer = 'men' | 'women' | 'kids'
@@ -13,7 +14,7 @@ export interface FrameStyle {
   note: string
 }
 
-const pic = (n: string) => `/images/frames/${n}.webp`
+const pic = (n: string) => asset(`images/frames/${n}.webp`)
 
 export const frames: FrameStyle[] = [
   { id: 'rectangle', name: 'Rectangle frame', image: pic('rectangle'), shape: 'rectangle', wearers: ['men', 'women'], note: 'Straight edges, light on the face.' },

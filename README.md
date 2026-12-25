@@ -9,6 +9,8 @@ React, TypeScript, Vite, GSAP, three.js. `npm run dev` opens http://localhost:52
 - Text of each part of the home page: `src/components/scenes.tsx`. The still page uses the same text.
 - Reduced motion, no WebGL or a very low screen gets the still page (`src/components/StillHome.tsx`).
 - React Bits components (BlurText, TrueFocus, Stepper, GlareHover): `src/components/reactbits/`, unchanged.
+- Files in `public` are reached through `src/lib/asset.ts`, so the site also works inside a folder.
+- Live copy on GitHub Pages: `npm run build:pages`, then the contents of `dist` go to the `gh-pages` branch. With an own domain, build with `npm run build` and `node scripts/pages.mjs` instead.
 - Competitor comparison: `docs/competitors.md`.
 
 ## To check before publishing

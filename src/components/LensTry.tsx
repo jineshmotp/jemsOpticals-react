@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { LensId } from '../data/lenses'
 import { gsap, useGSAP } from '../lib/motion'
+import { asset } from '../lib/asset'
 
 type Sharp = 'none' | 'far' | 'middle' | 'near'
 const DEPTH: LensId[] = ['bifocal', 'progressive', 'trifocal']
@@ -13,7 +14,7 @@ const BRIDGE = 'M432 118Q500 74 568 118'
 function View({ sharp, desk }: { sharp: Sharp; desk: boolean }) {
   return (
     <div className="lt-view" data-sharp={sharp}>
-      <img className="lt-far" src="/images/shop/front.webp" alt="" draggable={false} />
+      <img className="lt-far" src={asset('images/shop/front.webp')} alt="" draggable={false} />
       {desk && (
         <>
           <div className="lt-mid"><div><b>Screen</b><i /></div><div><b>Screen</b><i /></div></div>
