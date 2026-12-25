@@ -6,7 +6,7 @@
 export const shop = {
   name: 'Jems Optical',
   kind: 'Eye care and contact lens clinic',
-  /** check: both numbers are from the old website and the shop's sign board */
+  /** From the old website and the shop's sign board. Confirmed 25 December 2026. */
   phones: [
     { label: '85908 78573', tel: '+918590878573' },
     { label: '95440 45525', tel: '+919544045525' },
@@ -25,7 +25,7 @@ export const shop = {
     embed:
       'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15677.275464247568!2d76.495482!3d10.786871927763944!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xb51411317b3bacd4!2sJEMS%20OPTICAL!5e0!3m2!1sen!2sin!4v1628078024926!5m2!1sen!2sin',
   },
-  /** check: eye test hours, from the notice in the 2023 app. Index 0 is Sunday, 24 hour clock, India time. */
+  /** Opening hours on the old website, the same as the eye test hours in the 2023 app. Confirmed 25 December 2026. Index 0 is Sunday, 24 hour clock, India time. */
   testHours: [
     { open: 9, close: 13 },
     ...Array.from({ length: 6 }, () => ({ open: 9, close: 19 })),
