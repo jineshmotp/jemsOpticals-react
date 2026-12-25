@@ -29,9 +29,11 @@ export const photoChunk = /* glsl */ `
   vec3 photo(vec2 s, float blur) {
     vec3 c = soft(tA, cover(s, uFocusA, uZoomA), blur);
     if (uMix > 0.001) c = mix(c, soft(tB, cover(s, uFocusB, uZoomB), blur), uMix);
+    // Lower down the blue reaches further, so headings stay readable over the bright shop windows.
+    float low = 0.2 * (1.0 - smoothstep(0.42, 0.62, s.y));
     float shade = uBand < 0.99
       ? 1.0 - smoothstep(1.0 - uBand, 1.0 - uBand + 0.16, s.y)
-      : 0.93 * (1.0 - smoothstep(0.12, 0.66, s.x));
+      : 0.93 * (1.0 - smoothstep(0.12 + low, 0.66 + low * 0.6, s.x));
     return mix(c, uBlue, shade * uScrim);
   }
 `
