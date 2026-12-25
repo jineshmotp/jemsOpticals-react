@@ -7,7 +7,7 @@ export function FocusTitle({ text, active, as: Tag = 'h2' }: { text: string; act
     <div className="focus-title">
       <Tag className="sr">{text}</Tag>
       <div aria-hidden="true">
-        {active ? <BlurText text={text} animateBy="words" direction="bottom" effect="focus" delay={70} trigger="load" /> : <p className="focus-wait">{text}</p>}
+        {active ? <BlurText text={text} animateBy="words" direction="bottom" effect="focus" delay={35} stepDuration={0.16} trigger="load" /> : <p className="focus-wait">{text}</p>}
       </div>
     </div>
   )
