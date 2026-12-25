@@ -1,1 +1,1 @@
-{ "version": "0.0.1", "configurations": [{ "name": "optical-web", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 5225 }] }
+{ "version": "0.0.1", "configurations": [{ "name": "jemsopticals-react", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 5225 }] }
