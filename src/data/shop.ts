@@ -34,7 +34,7 @@ export const shop = {
     { days: 'Monday to Saturday', time: '9 am to 7 pm' },
     { days: 'Sunday', time: '9 am to 1 pm' },
   ],
-  /** check: named on the shop front and in the app notice */
+  /** Named on the shop front and in the app notice. Confirmed 25 December 2026. */
   optometrist: { name: 'M. Jayesh', degree: 'BSc Optometry' },
   /** A film about the shop on its own YouTube channel. */
   video: 'iGYBCss4oL0',

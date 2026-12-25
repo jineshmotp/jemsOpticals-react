@@ -13,11 +13,10 @@ React, TypeScript, Vite, GSAP, three.js. `npm run dev` opens http://localhost:52
 
 ## To check before publishing
 
-Confirmed by the owner on 25 December 2026, same as on the old website: phone numbers, email, address, opening hours, contact lens types, care items, frame photos.
+Confirmed by the owner on 25 December 2026, same as on the old website: phone numbers, email, address, opening hours, contact lens types, care items, frame photos, and M. Jayesh testing at the shop.
 
 Still open, because the old website does not say it:
 
-- M. Jayesh, BSc Optometry, still tests at the shop (from the 2023 app and the shop front).
 - The sign "free computerised eye test" (in Malayalam) can be read in `front.webp`: still true?
 - Brand signs (Ray-Ban, Police, Fastrack, Carrera, Oakley) are visible in the shop photos: still sold?
 - The film on the Visit page carries the Malabar News logo.
