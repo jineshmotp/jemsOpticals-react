@@ -14,7 +14,7 @@
 @media (max-width: 767px) { :root { --bar: calc(66px + env(safe-area-inset-bottom)); } }
 *, *::before, *::after { box-sizing: border-box; }
 /* Keeps a focused control clear of the header and the bars below. Not used inside the moving stage. */
-:is(.fp, .ask, .foot) :is(a, button, input, select) { scroll-margin: 110px 0 calc(110px + var(--bar)); }
+:is(.fp, .pg, .ask, .foot) :is(a, button, input, select) { scroll-margin: 110px 0 calc(110px + var(--bar)); }
 html { -webkit-text-size-adjust: 100%; background: var(--blue); }
 body { margin: 0; font-family: var(--text); font-size: 1.0625rem; line-height: 1.5; color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; }
 main:focus { outline: none; }
@@ -72,7 +72,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 640; line-height: 1.04; l
 }
 
 .foot { background: var(--blue); color: #fff; padding: 56px var(--gutter) calc(56px + var(--bar)); }
-.foot-in { display: grid; grid-template-columns: 1.2fr 1.4fr 1fr auto; gap: 32px; align-items: start; max-width: 1360px; margin: auto; }
+.foot-in { display: grid; grid-template-columns: 1.1fr 1.4fr 1.1fr auto auto; gap: 32px; align-items: start; max-width: 1360px; margin: auto; }
 .foot-logo { display: inline-block; background: #fff; border-radius: 16px; padding: 12px 18px; justify-self: start; }
 .foot-logo img { width: 170px; }
 .foot a { text-decoration-color: rgb(255 255 255 / 0.4); text-underline-offset: 4px; display: inline-block; padding: 5px 0; }

@@ -23,13 +23,12 @@ function nextDays() {
 }
 
 /** Three short questions become a WhatsApp message (React Bits Stepper). */
-export function Ask() {
+export function Ask({ map = true }: { map?: boolean }) {
   const days = useMemo(nextDays, [])
   const [need, setNeed] = useState(needs[0])
   const [day, setDay] = useState(days[1].key)
   const [time, setTime] = useState(times[0])
   const [name, setName] = useState('')
-  const [map, setMap] = useState(false)
   const chosen = days[Number(day)]
   const when = chosen.sunday ? 'Morning' : time
   const message = `Hello Jems Optical, I would like to ask about: ${need.toLowerCase()}. Can I come on ${chosen.day.toLowerCase() === 'today' || chosen.day === 'Tomorrow' ? `${chosen.day.toLowerCase()} (${chosen.date})` : `${chosen.day}, ${chosen.date}`}, ${when.toLowerCase()}?${name.trim() ? ` My name is ${name.trim()}.` : ''}`
@@ -76,16 +75,26 @@ export function Ask() {
           </Step>
         </Stepper>
       </div>
-      <div className="map">
-        {map
-          ? <iframe title="Map showing Jems Optical in Mankara" src={shop.map.embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-          : <button type="button" className="map-open" onClick={() => setMap(true)}><Pin /><span><strong>Show the map</strong>Loads Google Maps</span></button>}
+      {map && <ShopMap card />}
+    </section>
+  )
+}
+
+/** Google Maps loads only when it is asked for. */
+export function ShopMap({ card = false }: { card?: boolean }) {
+  const [on, setOn] = useState(false)
+  return (
+    <div className="map">
+      {on
+        ? <iframe title="Map showing Jems Optical in Mankara" src={shop.map.embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+        : <button type="button" className="map-open" onClick={() => setOn(true)}><Pin /><span><strong>Show the map</strong>Loads Google Maps</span></button>}
+      {card && (
         <div className="map-card">
           <h3>Find the shop</h3>
           <address>{shop.address.building}<br />{shop.address.road}<br />{shop.address.landmark}<br />{shop.address.town}</address>
           <a className="btn btn-blue" href={shop.map.directions} target="_blank" rel="noreferrer">Get directions</a>
         </div>
-      </div>
-    </section>
+      )}
+    </div>
   )
 }

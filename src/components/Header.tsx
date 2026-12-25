@@ -5,9 +5,10 @@ import { goTo } from '../lib/goTo'
 import { Menu, Phone } from './Icons'
 
 const links = [
-  { id: 'exam', label: 'Eye tests' },
-  { id: 'lenses', label: 'Lenses' },
-  { id: 'visit', label: 'Visit' },
+  { to: '/frames', label: 'Frames' },
+  { to: '/eye-tests', label: 'Eye tests' },
+  { to: '/lenses', label: 'Lenses' },
+  { to: '/visit', label: 'Visit' },
 ]
 
 export function Header() {
@@ -23,24 +24,23 @@ export function Header() {
     return () => removeEventListener('keydown', close)
   }, [open])
 
-  const jump = (id: string) => (e: React.MouseEvent) => {
+  const book = (e: React.MouseEvent) => {
     e.preventDefault()
     setOpen(false)
-    if (pathname === '/') goTo(id)
-    else navigate(`/#${id}`)
+    if (document.getElementById('ask')) goTo('ask')
+    else navigate('/eye-tests#ask', { viewTransition: true })
   }
 
   return (
     <header className="top" data-open={open || undefined}>
-      <Link className="top-logo" to="/" onClick={() => pathname === '/' && goTo('hero')} aria-label="Jems Optical, home">
+      <Link viewTransition className="top-logo" to="/" onClick={() => pathname === '/' && goTo('hero')} aria-label="Jems Optical, home">
         <img src="/images/logo.webp" width="640" height="225" alt="" />
       </Link>
       <nav id="nav" className="top-nav" aria-label="Main">
-        <NavLink to="/frames">Frames</NavLink>
-        {links.map(l => <a key={l.id} href={`/#${l.id}`} onClick={jump(l.id)}>{l.label}</a>)}
+        {links.map(l => <NavLink key={l.to} viewTransition to={l.to}>{l.label}</NavLink>)}
       </nav>
       <a className="top-call" href={`tel:${shop.phones[0].tel}`} aria-label={`Call ${shop.phones[0].label}`}><Phone /><span>{shop.phones[0].label}</span></a>
-      <a className="btn btn-red top-book" href="/#ask" onClick={jump('ask')}>Book eye test</a>
+      <a className="btn btn-red top-book" href="/eye-tests#ask" onClick={book}>Book eye test</a>
       <button className="top-menu" type="button" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>
         <Menu open={open} /><span className="sr">{open ? 'Close menu' : 'Open menu'}</span>
       </button>

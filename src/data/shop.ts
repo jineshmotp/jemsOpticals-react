@@ -36,6 +36,8 @@ export const shop = {
   ],
   /** check: named on the shop front and in the app notice */
   optometrist: { name: 'M. Jayesh', degree: 'BSc Optometry' },
+  /** A film about the shop on its own YouTube channel. */
+  video: 'iGYBCss4oL0',
   social: [
     { label: 'Facebook', href: 'https://www.facebook.com/opticaljems/' },
     { label: 'Instagram', href: 'https://www.instagram.com/opticaljems/' },
@@ -45,6 +47,9 @@ export const shop = {
 
 export const whatsappLink = (message: string) =>
   `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(message)}`
+
+/** Day of the week in India, 0 is Sunday. */
+export const indiaDay = (now = new Date()) => new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 60_000).getDay()
 
 /** Says whether eye testing is open at this moment in India. */
 export function testStatus(now = new Date()): { open: boolean; text: string } {

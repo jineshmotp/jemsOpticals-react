@@ -14,7 +14,12 @@ export function Footer() {
           <li><a href={`mailto:${shop.email}`}>{shop.email}</a></li>
         </ul>
         <ul>
-          <li><Link to="/frames">All frames</Link></li>
+          <li><Link viewTransition to="/frames">Frames</Link></li>
+          <li><Link viewTransition to="/eye-tests">Eye tests</Link></li>
+          <li><Link viewTransition to="/lenses">Lenses</Link></li>
+          <li><Link viewTransition to="/visit">Visit</Link></li>
+        </ul>
+        <ul>
           {shop.social.map(s => <li key={s.href}><a href={s.href} target="_blank" rel="noreferrer">{s.label}</a></li>)}
         </ul>
       </div>

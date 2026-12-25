@@ -102,7 +102,7 @@ export default function Stage({ onFail }: { onFail: () => void }) {
         ))}
         <nav className="shelf-labels" data-on={active === 'frames' || undefined} aria-label="Frame shapes" onFocus={focus('frames')}>
           {shelf.map((s, i) => (
-            <Link key={s.label} ref={el => { labels.current[i] = el }} to={`/frames?shape=${s.shape}`}>{s.label}</Link>
+            <Link viewTransition key={s.label} ref={el => { labels.current[i] = el }} to={`/frames?shape=${s.shape}`}>{s.label}</Link>
           ))}
         </nav>
         <p className="scroll-hint" data-on={(active === 'hero' && ready) || undefined} aria-hidden="true">Scroll to look through</p>

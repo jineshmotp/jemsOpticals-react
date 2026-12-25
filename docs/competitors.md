@@ -42,3 +42,16 @@ Rivals are still ahead on:
 1. Large, matching product photos. Ours from the old site are 370 px wide. New photos of frames in the shop would help most.
 2. Virtual try-on (Cubitts, Lenskart). The old site had a face picker, which could return in a later phase.
 3. Photos of adults wearing the frames.
+
+## Third comparison, eye test and lens pages (25 December 2026)
+
+| Page | What they do | Ours |
+|---|---|---|
+| Ace & Tate, eye test | Signs that you need a test, what happens, questions, booking with branches | Signs in our own words, what happens, hours with "open now", a WhatsApp message with day and time |
+| Bailey Nelson, eye test | Prescription words explained in a text list, PD included | The same words on an example prescription, and the letters show what each one puts right |
+| Bailey Nelson, lenses | Names of lens options in a list | Look through each lens type beside an ordinary one |
+| Lenskart, buying guide | Long text about frame parts and sizes | Face shape guide on the Frames page. Frame sizes are not explained yet |
+| GKB, eye test | Opens a store list first | One shop, so straight to the hours and the message |
+
+Fixed after it: added "Time for a test?" and PD.
+Rivals are still ahead on: instant booking of a free slot, prices, answers to common questions. Those need facts from the shop.

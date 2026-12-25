@@ -30,7 +30,7 @@ const Hero = ({ active, style, onStyle, still }: SceneProps) => (
     <p className="lead">Eye tests, glasses and contact lenses at {shop.address.building.split(',')[0]}, Mankara.</p>
     <div className="actions">
       <a className="btn btn-red" href="#ask" onClick={e => { e.preventDefault(); goTo('ask') }}>Book an eye test</a>
-      <Link className="btn btn-line" to="/frames">See frames</Link>
+      <Link viewTransition className="btn btn-line" to="/frames">See frames</Link>
     </div>
     {!still && (
       <fieldset className="styles">
@@ -71,7 +71,10 @@ const Exam = ({ active }: SceneProps) => {
       <dl className="hours">
         {shop.testHoursText.map(h => <div key={h.days}><dt>{h.days}</dt><dd>{h.time}</dd></div>)}
       </dl>
-      <p className="status" data-open={now.open || undefined}>{now.text}</p>
+      <div className="actions">
+        <p className="status" data-open={now.open || undefined}>{now.text}</p>
+        <Link viewTransition className="more" to="/eye-tests">About the test</Link>
+      </div>
     </>
   )
 }
@@ -105,7 +108,7 @@ const Lenses = ({ active, lens, onLens, still }: SceneProps) => {
       <div className="lens-focus" aria-hidden="true">
         {words && active && !still && <TrueFocus key={words} sentence={words} blurAmount={3} borderColor="#e5231b" borderWidth={3} cornerSize={11} animationDuration={0.45} pauseBetweenAnimations={0.9} />}
       </div>
-      <p className="small">We cut the lenses and fit them in the frame you choose.</p>
+      <Link viewTransition className="more" to="/lenses">Look through each lens</Link>
     </>
   )
 }
@@ -114,11 +117,11 @@ const FramesScene = ({ active }: SceneProps) => (
   <>
     <FocusTitle active={active} text="Find your shape" />
     <div className="who">
-      <Link to="/frames?for=men">Men</Link>
-      <Link to="/frames?for=women">Women</Link>
-      <Link to="/frames?for=kids">Children</Link>
-      <Link to="/frames?for=sun">Sunglasses</Link>
-      <Link className="btn btn-blue" to="/frames">See all frames</Link>
+      <Link viewTransition to="/frames?for=men">Men</Link>
+      <Link viewTransition to="/frames?for=women">Women</Link>
+      <Link viewTransition to="/frames?for=kids">Children</Link>
+      <Link viewTransition to="/frames?for=sun">Sunglasses</Link>
+      <Link viewTransition className="btn btn-blue" to="/frames">See all frames</Link>
     </div>
   </>
 )

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { hasWebGL, MOVING, ScrollTrigger } from '../lib/motion'
 import { goTo } from '../lib/goTo'
@@ -11,8 +11,13 @@ export function Home() {
   const [moving, setMoving] = useState(() => matchMedia(MOVING).matches && hasWebGL())
   const { hash } = useLocation()
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.title = 'Jems Optical, Mankara'
+    document.querySelector('meta[name="description"]')?.setAttribute('content', 'Jems Optical, eye care and contact lens clinic at KVR Complex, Mankara, Palakkad. Eye tests, frames, sunglasses and contact lenses.')
+    if (!location.hash) scrollTo(0, 0)
+  }, [])
+
+  useEffect(() => {
     const q = matchMedia(MOVING)
     const change = () => setMoving(q.matches && hasWebGL())
     q.addEventListener('change', change)
@@ -21,7 +26,7 @@ export function Home() {
 
   useEffect(() => {
     const id = hash.slice(1)
-    if (!id) { scrollTo(0, 0); return }
+    if (!id) return
     // Wait until the scene has set its scroll length.
     let tries = 0
     const wait = setInterval(() => {

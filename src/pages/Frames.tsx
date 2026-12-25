@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { faces, frames, shapeNames, type Face, type FrameStyle, type Shape } from '../data/frames'
 import { whatsappLink } from '../data/shop'
+import { usePage } from '../lib/usePage'
 import { Flip, gsap, useGSAP } from '../lib/motion'
 import GlareHover from '../components/reactbits/GlareHover'
 import { Plus, Tick, WhatsApp } from '../components/Icons'
@@ -28,7 +29,7 @@ export function Frames() {
   const grid = useRef<HTMLUListElement>(null)
   const before = useRef<Flip.FlipState | null>(null)
 
-  useEffect(() => { document.title = 'Frames, Jems Optical'; scrollTo(0, 0) }, [])
+  usePage('Frames', 'Frame styles for men, women and children, and sunglasses, at Jems Optical in Mankara. Find a shape for your face and ask about it.')
   useEffect(() => { try { sessionStorage.setItem(STORE, JSON.stringify(list)) } catch { /* private window */ } }, [list])
 
   const set = (key: string, value: string | null) => {
